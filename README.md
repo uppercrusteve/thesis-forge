@@ -20,7 +20,7 @@
 
 需要 Python 3.9+。
 
-Windows PowerShell：
+Windows PowerShell:
 
 ```powershell
 py -m venv .venv
@@ -29,7 +29,7 @@ pip install -e .
 thesis-forge --help
 ```
 
-macOS / Linux：
+macOS / Linux:
 
 ```bash
 python3 -m venv .venv
