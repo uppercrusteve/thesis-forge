@@ -269,7 +269,11 @@ def _add_cover(document, front: FrontMatter, published: date_cls, template: Temp
     centered(front.institution, 16, True, 24)
     centered(front.title, 26, True, 72)
 
-    for value in (front.author, front.major and f"专业：{front.major}", front.advisor and f"指导教师：{front.advisor}"):
+    for value in (
+        front.author,
+        front.major and f"专业：{front.major}",
+        front.advisor and f"指导教师：{front.advisor}",
+    ):
         if value:
             centered(value, 14, False, 18)
     centered(f"{published.year} 年 {published.month} 月", 14, False, 72)
@@ -290,9 +294,7 @@ def _add_header_footer(section, front: FrontMatter, template: Template) -> None:
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     _add_field(paragraph, "PAGE", "1")
     for run in paragraph.runs:
-        _run_fonts(
-            run, template.body_font_en, template.body_font_cn, template.page_number_size_pt
-        )
+        _run_fonts(run, template.body_font_en, template.body_font_cn, template.page_number_size_pt)
 
 
 def _add_document_properties(document, front: FrontMatter, published: date_cls) -> None:
@@ -404,9 +406,7 @@ class _Renderer:
             2: self.template.heading_size_h2_pt,
             3: self.template.heading_size_h3_pt,
         }[level]
-        _run_fonts(
-            run, self.template.heading_font, self.template.heading_font, size, bold=True
-        )
+        _run_fonts(run, self.template.heading_font, self.template.heading_font, size, bold=True)
         self.in_references = text.strip().lower() in REFERENCE_HEADINGS
 
     def paragraph(self, token) -> None:
@@ -503,11 +503,7 @@ def _normalize_tables(body: str) -> str:
     index = 0
     while index < len(lines):
         line = lines[index]
-        if (
-            index + 1 < len(lines)
-            and "|" in line
-            and _TABLE_SEP_RE.match(lines[index + 1])
-        ):
+        if index + 1 < len(lines) and "|" in line and _TABLE_SEP_RE.match(lines[index + 1]):
             columns = len(_split_table_row(line))
             out.extend([line, lines[index + 1]])
             index += 2
@@ -561,7 +557,9 @@ def _collect_tables(tokens) -> list[dict]:
                         current_row = []
                 elif kind in ("th_open", "td_open"):
                     inline_token = tokens[index + 1]
-                    current_row.append(inline_token.content if inline_token.type == "inline" else "")
+                    current_row.append(
+                        inline_token.content if inline_token.type == "inline" else ""
+                    )
                 index += 1
             tables.append(table)
         index += 1
@@ -621,7 +619,11 @@ def build(
             index += 3
             continue
         if kind == "table_open":
-            table = tables[table_index] if table_index < len(tables) else {"caption": "", "rows": [], "header": False}
+            table = (
+                tables[table_index]
+                if table_index < len(tables)
+                else {"caption": "", "rows": [], "header": False}
+            )
             table_index += 1
             renderer.table(table["rows"], table["header"], table["caption"])
             while index < len(tokens) and tokens[index].type != "table_close":

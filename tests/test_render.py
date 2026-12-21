@@ -42,7 +42,9 @@ def test_page_is_a4(built):
 def test_margins_match_brief(built):
     _, output = built
     margins = _document_xml(output).xpath("//w:sectPr/w:pgMar", namespaces=NS)[0]
-    values = {key: int(margins.get(f"{{{NS['w']}}}{key}")) for key in ("top", "bottom", "left", "right")}
+    values = {
+        key: int(margins.get(f"{{{NS['w']}}}{key}")) for key in ("top", "bottom", "left", "right")
+    }
     assert values == {"top": 1440, "bottom": 1440, "left": 1701, "right": 1417}
 
 
@@ -112,12 +114,16 @@ def test_three_line_table_rules(built):
     _, output = built
     document = _document_xml(output)
     borders = document.xpath("//w:tblBorders", namespaces=NS)[0]
+
     def rule(edge: str) -> str:
         return borders.xpath(f"w:{edge}/@w:sz", namespaces=NS)[0]
+
     assert rule("top") == "12"
     assert rule("bottom") == "12"
     assert borders.xpath("w:insideV/@w:val", namespaces=NS) == ["none"]
-    header_bottom = document.xpath("//w:tr[1]/w:tc[1]/w:tcPr/w:tcBorders/w:bottom/@w:sz", namespaces=NS)
+    header_bottom = document.xpath(
+        "//w:tr[1]/w:tc[1]/w:tcPr/w:tcBorders/w:bottom/@w:sz", namespaces=NS
+    )
     assert header_bottom == ["6"]
 
 
@@ -126,7 +132,9 @@ def test_figure_caption_follows_image(built):
     document = _document_xml(output)
     body_children = document.xpath("//w:body/*", namespaces=NS)
     drawing_index = next(
-        index for index, child in enumerate(body_children) if child.xpath(".//w:drawing", namespaces=NS)
+        index
+        for index, child in enumerate(body_children)
+        if child.xpath(".//w:drawing", namespaces=NS)
     )
     following = body_children[drawing_index + 1]
     assert "".join(following.itertext()).strip().startswith("图 1")
@@ -137,7 +145,9 @@ def test_table_caption_precedes_table(built):
     _, output = built
     document = _document_xml(output)
     body_children = document.xpath("//w:body/*", namespaces=NS)
-    table_index = next(index for index, child in enumerate(body_children) if child.tag.endswith("}tbl"))
+    table_index = next(
+        index for index, child in enumerate(body_children) if child.tag.endswith("}tbl")
+    )
     preceding = body_children[table_index - 1]
     assert "".join(preceding.itertext()).strip().startswith("表 1")
 

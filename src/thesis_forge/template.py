@@ -49,9 +49,7 @@ class Template:
 
 
 _NUMERIC_FIELDS = {
-    item.name
-    for item in fields(Template)
-    if isinstance(getattr(Template(), item.name), float)
+    item.name for item in fields(Template) if isinstance(getattr(Template(), item.name), float)
 }
 
 

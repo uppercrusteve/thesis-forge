@@ -104,7 +104,10 @@ def lint(text: str) -> list[Issue]:
             if heading:
                 if level == 1:
                     h1_seen = True
-                    if not H1_NUMBERED.match(heading) and heading.lower() not in UNNUMBERED_HEADINGS:
+                    if (
+                        not H1_NUMBERED.match(heading)
+                        and heading.lower() not in UNNUMBERED_HEADINGS
+                    ):
                         add(
                             "error",
                             "h1-numbering",
@@ -145,7 +148,9 @@ def lint(text: str) -> list[Issue]:
                 target = figures_seen if kind_name == "图" else tables_seen
                 label = "图" if kind_name == "图" else "表"
                 if number in target:
-                    add("error", "caption-duplicate", line, f"{label}题注编号重复: {label} {number}")
+                    add(
+                        "error", "caption-duplicate", line, f"{label}题注编号重复: {label} {number}"
+                    )
                 elif target and number != target[-1] + 1:
                     add(
                         "error",
@@ -154,7 +159,9 @@ def lint(text: str) -> list[Issue]:
                         f"{label}题注编号跳号: {label} {target[-1]} → {label} {number}",
                     )
                 elif not target and number != 1:
-                    add("error", "caption-gap", line, f"{label}题注从 {label} {number} 开始，应为 1")
+                    add(
+                        "error", "caption-gap", line, f"{label}题注从 {label} {number} 开始，应为 1"
+                    )
                 target.append(number)
                 index += 3
                 continue
@@ -208,7 +215,9 @@ def lint(text: str) -> list[Issue]:
                     rows.append(current)
                     current = []
                 elif tokens[index].type in ("th_open", "td_open"):
-                    content = tokens[index + 1].content if tokens[index + 1].type == "inline" else ""
+                    content = (
+                        tokens[index + 1].content if tokens[index + 1].type == "inline" else ""
+                    )
                     current.append(content.strip())
                 index += 1
             body_rows = rows[1:] if has_head else rows

@@ -111,9 +111,7 @@ def test_caption_gap():
 
 
 def test_reference_duplicate_and_citation_range():
-    text = (
-        "# 1 引言\n\n引用[9]。\n\n# 参考文献\n\n[1] 甲.\n\n[1] 乙.\n"
-    )
+    text = "# 1 引言\n\n引用[9]。\n\n# 参考文献\n\n[1] 甲.\n\n[1] 乙.\n"
     codes = _codes(text)
     assert "reference-duplicate" in codes
     assert "citation-range" in codes

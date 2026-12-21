@@ -60,7 +60,9 @@ def test_build_invalid_date(tmp_path, capsys):
     source.write_text(
         "---\ntitle: T\nauthor: A\ninstitution: I\n---\n\n# 1 引言\n", encoding="utf-8"
     )
-    assert main(["build", str(source), "-o", str(tmp_path / "out.docx"), "--date", "17-11-2026"]) == 1
+    assert (
+        main(["build", str(source), "-o", str(tmp_path / "out.docx"), "--date", "17-11-2026"]) == 1
+    )
     assert "--date" in capsys.readouterr().err
 
 
@@ -133,5 +135,8 @@ def test_build_bad_template_reports_error(tmp_path, capsys):
     )
     template = tmp_path / "t.yaml"
     template.write_text("unknown_key: 1\n", encoding="utf-8")
-    assert main(["build", str(source), "-o", str(tmp_path / "o.docx"), "--template", str(template)]) == 1
+    assert (
+        main(["build", str(source), "-o", str(tmp_path / "o.docx"), "--template", str(template)])
+        == 1
+    )
     assert "unknown" in capsys.readouterr().err

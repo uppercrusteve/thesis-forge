@@ -158,7 +158,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     try:
         if args.command == "init":
-            return _write_new(Path(args.output), SKELETON.format(today=date_cls.today()), args.force)
+            return _write_new(
+                Path(args.output), SKELETON.format(today=date_cls.today()), args.force
+            )
         if args.command == "template":
             return _write_new(Path(args.output), SAMPLE_TEMPLATE, args.force)
         if args.command == "build":

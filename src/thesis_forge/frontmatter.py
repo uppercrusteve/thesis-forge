@@ -84,9 +84,7 @@ def parse(text: str) -> tuple[FrontMatter, str]:
     """Return validated front matter and the Markdown body."""
     data, body = split_front_matter(text)
     if not data:
-        raise FrontMatterError(
-            "missing front matter: start the file with '---' and a YAML mapping"
-        )
+        raise FrontMatterError("missing front matter: start the file with '---' and a YAML mapping")
 
     missing = [name for name in REQUIRED_FIELDS if not str(data.get(name, "")).strip()]
     if missing:
