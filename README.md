@@ -1,14 +1,26 @@
 # thesis-forge
 
-把 Markdown 学位论文构建为通用中文高校格式的 .docx，并顺手做一次格式体检。
+把 Markdown 学位论文构建为通用中文高校格式的 `.docx`，并顺手做一次结构/格式体检。
 
 [![CI](https://github.com/uppercrusteve/thesis-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/uppercrusteve/thesis-forge/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/uppercrusteve/thesis-forge?label=release)](https://github.com/uppercrusteve/thesis-forge/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml)
 
-![示例论文的四页真实预览：封面、自动目录、三线表与图片题注](docs/screenshots/docx-preview.png)
+**给谁**：用 Markdown 写中文硕士/博士学位论文草稿、但最终必须交 Word 的学生与研究者；以及想在提交前按规则检查标题编号、题注、引用和中英文标点的作者。<br>
+**输入 → 输出**：带 YAML front matter 的 Markdown（标题、段落、列表、管道表格、图片、纯文本公式、参考文献）→ 单个 A4 `.docx`（封面、页眉、PAGE/TOC 域、Heading 1–3 大纲级别、宋体/黑体、1.5 倍行距、首行缩进、三线表、自动图表题注、参考文献悬挂缩进）。同时提供 `check` 规则体检与 `init` / `template` 脚手架。
 
 **通用基线，不替代学校模板。** 学校研究生院给出的 `.doc`/`.dotx` 或《格式规范》永远优先；本项目提供的是可复现、可审查、可修改的起点。
+
+**English TL;DR** — thesis-forge turns a Markdown thesis draft with YAML front matter into a single A4 `.docx` laid out to a generic Chinese university baseline: cover, header, PAGE and real TOC fields, Heading 1–3 outline levels, Song/Heiti fonts, 1.5 line spacing, first-line indents, three-line tables, numbered figure/table captions and hanging reference indents. A companion `check` command reports heading numbering, caption, citation and punctuation problems with JSON output and exit codes. It is a reproducible baseline, **not** a school-specific template: TOC page numbers need a Word field update, formulas are plain text (no LaTeX layout), the bundled sample thesis is synthetic demo data, and `check` is rule-based (it does not understand semantics). Word/WPS/LibreOffice reflow and field behavior differ.
+
+## 先看真实产物
+
+- **可下载样例**：[示例论文 DOCX](https://github.com/uppercrusteve/thesis-forge/releases/download/v0.1.1/thesis-forge-sample-thesis.docx) · [示例论文 PDF 预览](https://github.com/uppercrusteve/thesis-forge/releases/download/v0.1.1/thesis-forge-sample-thesis.pdf) · 源文件 [`examples/sample_thesis.md`](examples/sample_thesis.md)
+- 样例由本仓库当前 CLI 对 `examples/sample_thesis.md` 实际构建（`已构建 examples\sample_thesis.docx（图 2，表 1，警告 0）`，SHA-256 `183323f49a10dc1e92e029b0fad82a3ad1d907f72b95bafbeaf5dd679c1e59a7`）；PDF 由 LibreOffice headless 从同一 DOCX 转换，仅作快速预览，**Word/WPS 打开时目录与分页可能重排，以 Word 更新域为准**。
+- 样例中的论文、作者与图表数据均为**合成演示数据**，不代表真实观测；`examples/seed_errors.md` 是故意写坏的种子稿，供检查器演示。
+
+![示例论文的四页真实预览：封面、自动目录、三线表与图片题注](docs/screenshots/docx-preview.png)
 
 ## 为什么做这个
 
@@ -20,7 +32,16 @@
 
 需要 Python 3.9+。
 
-Windows PowerShell：
+不克隆直接安装（需要 Git 与可访问 GitHub 的 pip）：
+
+```bash
+pip install "git+https://github.com/uppercrusteve/thesis-forge"
+thesis-forge --help
+```
+
+或从本地克隆可编辑安装：
+
+Windows PowerShell:
 
 ```powershell
 py -m venv .venv
@@ -29,7 +50,7 @@ pip install -e .
 thesis-forge --help
 ```
 
-macOS / Linux：
+macOS / Linux:
 
 ```bash
 python3 -m venv .venv
@@ -46,7 +67,16 @@ thesis-forge build thesis.md -o thesis.docx
 thesis-forge check thesis.md
 ```
 
+用仓库自带合成示例一键复现（预期 `图 2，表 1，警告 0`；`check` 为 0 个错误、0 个警告）：
+
+```bash
+thesis-forge build examples/sample_thesis.md -o /tmp/sample.docx
+thesis-forge check examples/sample_thesis.md
+```
+
 `build` 会打印图、表数量与警告；图片缺失时仍生成占位框并以退出码 0 结束。`check` 有错误时退出码为 1，仅警告为 0。
+
+**CI 用法**：在 workflow 里安装后运行 `thesis-forge check thesis.md`（`--json` 可供脚本读取）；有错误时退出码 1 会让任务失败。检查器基于规则、不理解语义，规则可能对代码/公式误报，建议先在本地确认或在项目里只对正文运行。
 
 使用自定义模板：
 
@@ -125,7 +155,7 @@ pytest -q
   author  = {uppercrusteve},
   title   = {thesis-forge: Markdown to Chinese thesis .docx with a format linter},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.1.1},
   license = {MIT},
   url     = {https://github.com/uppercrusteve/thesis-forge}
 }

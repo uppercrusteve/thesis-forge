@@ -5,8 +5,8 @@ type: software
 authors:
   - name: "uppercrusteve"
     email: uppercrusteve@users.noreply.github.com
-version: 0.1.0
-date-released: 2026-11-17
+version: 0.1.1
+date-released: 2026-12-22
 license: MIT
 repository-code: "https://github.com/uppercrusteve/thesis-forge"
 keywords:

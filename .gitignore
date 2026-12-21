@@ -15,6 +15,7 @@ htmlcov/
 examples/out/
 *.docx
 !templates/*.docx
+!examples/sample_thesis.docx
 *.pdf
 
 .vscode/
